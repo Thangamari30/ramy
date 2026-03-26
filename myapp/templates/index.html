@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Calculator</title>
+    <style>
+
+/* ========== RESET ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+}
+
+.hero-content p {
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.btn-primary {
+    background: #ffcc00;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: white;
+}
+
+/* ========== CALCULATOR SECTION ========== */
+.calculator-section {
+    padding: 80px 20px;
+    background: #f8f9fa;
+}
+
+.calculator-box {
+    width: 400px;
+    margin: auto;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.calculator-box input,
+.calculator-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.calculator-box button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calculator-box button:hover {
+    background: #764ba2;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+
+.error {
+    margin-top: 15px;
+    color: red;
+    font-weight: bold;
+}
+
+/* ========== HIDE / SHOW ANIMATION ========== */
+.hidden {
+    display: none;
+}
+
+.show {
+    display: block;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .calculator-box {
+        width: 90%;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+   <body>
+
+    <body>
+
+    <!-- ================= HERO SECTION ================= -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Smart Calculator</h1>
+            <p>Fast • Accurate • Easy Calculations</p>
+            <button class="btn-primary" onclick="toggleCalculator()">
+                Open Calculator
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= CALCULATOR SECTION ================= -->
+    <section class="calculator-section hidden" id="calculator">
+        <div class="calculator-box">
+            <h2>Calculate Now</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="number" step="any" name="num1" placeholder="Enter first number" value="{{ num1|default:'' }}" required>
+
+                <input type="number" step="any" name="num2" placeholder="Enter second number" value="{{ num2|default:'' }}" required>
+
+                <select name="operation" required>
+                    <option value="">-- Select Operation --</option>
+                    <option value="add" {% if operation == 'add' %}selected{% endif %}>Addition (+)</option>
+                    <option value="subtract" {% if operation == 'subtract' %}selected{% endif %}>Subtraction (-)</option>
+                    <option value="multiply" {% if operation == 'multiply' %}selected{% endif %}>Multiplication (×)</option>
+                    <option value="divide" {% if operation == 'divide' %}selected{% endif %}>Division (÷)</option>
+                </select>
+
+                <button type="submit">Calculate</button>
+            </form>
+
+            {% if error_message %}
+                <p class="error">{{ error_message }}</p>
+            {% endif %}
+
+            {% if result is not None %}
+                <p class="result">Result: {{ result }}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>© 2026 Smart Calculator | Designed by Rose</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        function toggleCalculator() {
+            const section = document.getElementById("calculator");
+            section.classList.toggle("show");
+
+            if (section.classList.contains("show")) {
+                section.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    </script>
+
+</body>
+
+
+</body>
+
+</body>
+</html>
